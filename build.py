@@ -15,8 +15,8 @@ GA_ID = "G-KYJ48RR145"
 SITE = f"https://{DOMINIO}/"
 RAIZ = "/"   # ruta absoluta de la web en el dominio (antes /el-director/)
 ISSUES = f"https://github.com/{USUARIO}/{REPO}/issues/new"
-ACTUALIZADO = "2026-11-17"
-ACTUALIZADO_TXT = "17 de noviembre de 2026"
+ACTUALIZADO = "2026-12-01"
+ACTUALIZADO_TXT = "1 de diciembre de 2026"
 import hashlib
 _BASE = os.path.dirname(os.path.abspath(__file__))
 # Versión de los recursos para evitar que el navegador use CSS/JS antiguos en caché
@@ -158,6 +158,7 @@ F = {
     "youtube": ("YouTube: canal oficial de David Jiménez", YOUTUBE),
     "dossier": ("Beta Fiction Spain: kit y dossier de prensa oficial", "https://app.box.com/s/623pqrgihzm72b9biwaaolbqvacb66lb"),
     "publico_cardenal": ("Público: Fernández-Galiano, «El Cardenal»", "https://www.publico.es/economia/fernandez-galiano-cardenal-papel-queria-dominar-mundo.html"),
+    "ara_dani": ("Ara: entrevista a Dani de la Orden y David Verdaguer", "https://en.ara.cat/culture/there-were-many-people-who-did-not-want-this-film-to-be-made_128_5916030.html"),
     "siglo_cardenal": ("El Siglo de Europa: el despido de Fernández-Galiano", "https://elsiglodeuropa.es/el-despido-de-fernandez-galiano-abre-una-nueva-epoca-en-el-mundo/"),
 }
 
@@ -464,6 +465,8 @@ REPARTO = [
     ("Vicepresidenta", "Carmen Machi", "vicepresidenta", True),
     ("Ministro", "Fernando Cayo", "ministro", True),
 ]
+# Personajes que el director ha confirmado como invención de la película (sin persona real detrás).
+FICCION = {"Aurelio Ortiz"}
 INSPIRADO = {"David": ("personajes/david-jimenez/", "David Jiménez"), "Cardenal": ("personajes/cardenal/", "Antonio Fernández-Galiano")}
 INTERNOS = list(enlaces_internos().items())
 
@@ -472,7 +475,7 @@ def tarjetas_reparto():
     for pers, actor, img, esp in REPARTO:
         extra = '<span class="especial">Colaboración especial</span>' if esp else ""
         insp = INSPIRADO.get(pers)
-        insp_txt = f'<a class="inspira" href="{{r}}{insp[0]}">Inspirado en {insp[1]}</a>' if insp else '<span class="inspira pend">Persona real: pendiente</span>'
+        insp_txt = f'<a class="inspira" href="{{r}}{insp[0]}">Inspirado en {insp[1]}</a>' if insp else ('<span class="inspira pend">Personaje de ficción</span>' if pers in FICCION else '<span class="inspira pend">Persona real: pendiente</span>')
         w = wiki_link(actor, "Wikipedia")
         t.append(f'<li class="actor-tarjeta" id="actor-{img}"><img src="{{r}}assets/img/reparto/{img}.jpg" alt="{actor} como {pers}" width="360" height="360" loading="lazy" decoding="async">'
                  f'{extra}<span class="pers">{pers}</span><strong>{actor}</strong>{insp_txt}{w}</li>')
@@ -485,6 +488,9 @@ def filas_reparto():
         if pe in INSPIRADO:
             real = '<a href="{r}' + INSPIRADO[pe][0] + '">' + INSPIRADO[pe][1] + '</a>'
             sello = '<span class="sello s-conf">Confirmado</span>'
+        elif pe in FICCION:
+            real = "Ninguna: creado para la película"
+            sello = '<span class="sello s-fic">Ficción</span>'
         else:
             real = "Pendiente"
             sello = '<span class="sello s-pend">Pendiente</span>'
@@ -617,6 +623,7 @@ PAGINAS["personajes/"] = dict(
 <ul class="leyenda-sellos">
 <li><span class="sello s-conf">Confirmado</span> cuando lo publican el autor, la productora o varios medios.</li>
 <li><span class="sello s-real">Nombre real</span> cuando la persona aparece con su nombre en el libro.</li>
+<li><span class="sello s-fic">Ficción</span> cuando el equipo de la película confirma que el personaje es inventado.</li>
 <li><span class="sello s-pend">Pendiente</span> cuando aún no hay datos fiables.</li>
 </ul>
 </div>
@@ -644,7 +651,7 @@ PAGINAS["personajes/"] = dict(
 <h2 id="pendientes">Apodos del libro pendientes de confirmar</h2>
 <div class="lectura">
 <p>El libro usa apodos para la gente de la redacción y la dirección del diario: “La Digna”, “El Señorito”, “Rasputín”, “El Poeta”, “El Secretario”, “El Reportero”, “los inspirados” o “los de la segunda planta”, entre otros. Algunos medios han publicado a quién corresponden, pero todavía no tenemos fuentes suficientes para afirmarlo.</p>
-<p>Ya conocemos el personaje de cada actor, porque lo publica el dossier de prensa oficial. Lo que aún no sabemos es en qué persona real se inspira cada uno, salvo David y Cardenal. No lo deduciremos por parecidos de nombre o de cargo: solo lo publicaremos cuando lo confirmen el autor, la productora o varios medios.</p>
+<p>Ya conocemos el personaje de cada actor, porque lo publica el dossier de prensa oficial. Lo que aún no sabemos es en qué persona real se inspira cada uno, salvo David y Cardenal. Del abogado Aurelio Ortiz sí sabemos que no hay nadie detrás: Dani de la Orden explicó al diario <i>Ara</i> que es una creación de la película. El director también ha contado que, a diferencia del libro, la película ficciona las identidades. No lo deduciremos por parecidos de nombre o de cargo: solo lo publicaremos cuando lo confirmen el autor, la productora o varios medios.</p>
 </div>
 <div class="tabla"><table>
 <caption>Reparto y personajes según el dossier de prensa oficial</caption>
@@ -652,7 +659,7 @@ PAGINAS["personajes/"] = dict(
 <tbody>
 {filas_reparto()}
 </tbody></table></div>
-{fuentes("dossier", "wiki_libro", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera", "av451")}
+{fuentes("dossier", "ara_dani", "wiki_libro", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera", "av451")}
 {siguiente(("Ficha", "El Cardenal", "personajes/cardenal/"), ("Ficha", "David Jiménez", "personajes/david-jimenez/"), ("Contexto", "La historia real", "historia-real/"))}
 </div>""",
     ld=[ld_migas([("Inicio", ""), ("Quién es quién", "personajes/")]),
@@ -847,7 +854,7 @@ PAGINAS["pelicula/"] = dict(
 <p>En cines desde el 20 de noviembre. Enlaces informativos, sin afiliación.</p>
 </div>
 {DONDE_VER}
-{fuentes("dossier", "beta", "av451", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera")}
+{fuentes("dossier", "ara_dani", "beta", "av451", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera")}
 {siguiente(("Tabla", "Quién es quién", "personajes/"), ("Libro", "El director (2019)", "libro/"), ("Contexto", "La historia real", "historia-real/"))}
 </div>""",
     ld=[ld_migas([("Inicio", ""), ("La película", "pelicula/")]), PELI_LD, video_ld("PUQzmris2CE"), video_ld("NT7O8rzR3PU"), video_ld("CgmhIDMm-B4")],
@@ -934,6 +941,7 @@ PAGINAS["metodologia-y-fuentes/"] = dict(
 <ul>
 <li><span class="sello s-conf">Confirmado</span> Lo publican el autor, la productora o la distribuidora, o al menos dos medios independientes.</li>
 <li><span class="sello s-real">Nombre real</span> La persona aparece con su nombre en el libro, según fuentes publicadas.</li>
+<li><span class="sello s-fic">Ficción</span> El director, el autor o la productora confirman que el personaje se creó para la película y no corresponde a ninguna persona real.</li>
 <li><span class="sello s-pend">Pendiente</span> No hay fuentes suficientes. No asociamos a ninguna persona real con un apodo o un personaje hasta tenerlas.</li>
 </ul>
 <p>Recogemos lo que ya han publicado el autor y otros medios, enlazamos las fuentes en cada página e indicamos la fecha de actualización. No emitimos juicios sobre las personas mencionadas. La película es una obra de ficción inspirada en hechos reales.</p>

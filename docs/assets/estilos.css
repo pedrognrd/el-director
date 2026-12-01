@@ -637,3 +637,5 @@ a.wiki{font-size:.8rem;color:var(--gris);text-decoration:underline;text-decorati
 a.wiki::after{content:" ↗";font-size:.85em}
 a.wiki:hover{color:var(--oro)}
 .actor-tarjeta .wiki{margin-top:4px}
+/* Sello «Ficción»: personaje inventado para la película */
+.s-fic{color:var(--papel)}
