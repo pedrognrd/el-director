@@ -415,6 +415,10 @@ def plantilla(ruta, titulo, descripcion, cuerpo, ld=None, activo=None, portada=F
         {'<li><a href="#" data-abrir-cookies>Preferencias de cookies</a></li>' if GA_ID else ''}
       </ul>
     </nav>
+    <div class="pie-firma">
+      <p>© 2026 Todos los derechos reservados</p>
+      <p>Esta web ha sido hecha con ❤️ por Artesanos Digitales: <a href="https://doscerebros.es" target="_blank" rel="nofollow noopener">doscerebros.es</a></p>
+    </div>
   </div>
 </footer>
 <a class="volver-arriba" href="#contenido" aria-label="Volver arriba"></a>
