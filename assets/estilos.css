@@ -640,6 +640,6 @@ a.wiki:hover{color:var(--oro)}
 /* Sello «Ficción»: personaje inventado para la película */
 .s-fic{color:var(--papel)}
 /* Pie: derechos y firma de doscerebros */
-.pie-firma{margin-top:22px;text-align:center;font-size:.8rem;color:var(--gris)}
+.pie-firma{margin-top:22px;padding-top:18px;border-top:1px solid var(--petroleo-3);text-align:center;font-size:.8rem;color:var(--gris)}
 .pie-firma p{margin:.2rem 0}
 .pie-firma a{color:var(--papel)}
