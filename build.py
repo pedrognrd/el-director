@@ -15,8 +15,8 @@ GA_ID = "G-KYJ48RR145"
 SITE = f"https://{DOMINIO}/"
 RAIZ = "/"   # ruta absoluta de la web en el dominio (antes /el-director/)
 ISSUES = f"https://github.com/{USUARIO}/{REPO}/issues/new"
-ACTUALIZADO = "2026-12-02"
-ACTUALIZADO_TXT = "2 de diciembre de 2026"
+ACTUALIZADO = "2026-12-14"
+ACTUALIZADO_TXT = "14 de diciembre de 2026"
 import hashlib
 _BASE = os.path.dirname(os.path.abspath(__file__))
 # Versión de los recursos para evitar que el navegador use CSS/JS antiguos en caché
@@ -160,6 +160,9 @@ F = {
     "publico_cardenal": ("Público: Fernández-Galiano, «El Cardenal»", "https://www.publico.es/economia/fernandez-galiano-cardenal-papel-queria-dominar-mundo.html"),
     "ara_dani": ("Ara: entrevista a Dani de la Orden y David Verdaguer", "https://en.ara.cat/culture/there-were-many-people-who-did-not-want-this-film-to-be-made_128_5916030.html"),
     "siglo_cardenal": ("El Siglo de Europa: el despido de Fernández-Galiano", "https://elsiglodeuropa.es/el-despido-de-fernandez-galiano-abre-una-nueva-epoca-en-el-mundo/"),
+    "objective_jimenez": ("The Objective: entrevista a David Jiménez (28/11/2026)", "https://theobjective.com/medios/2026-11-28/david-jimenez-entrevista-el-director-purgatorio/"),
+    "independiente": ("El Independiente: un periodista de ficción contra un empresario muy real (19/11/2026)", "https://www.elindependiente.com/tendencias/cine/2026/11/19/el-director-un-periodista-de-ficcion-contra-un-empresario-muy-real/"),
+    "diariored": ("Diario Red: crítica de El director (03/12/2026)", "https://www.diario-red.com/cultura/director-cobarde-biopic-que-podria-haber-sido-gran-pelicula/20261202173824081325.html"),
 }
 
 def fuentes(*claves, horizontal=False):
@@ -242,6 +245,8 @@ WIKI_PERSONAS = {
     "Fernando Cayo": WIKI + "Fernando_Cayo",
     "Nacho Fresneda": WIKI + "Nacho_Fresneda",
     "Pau Durà": WIKI + "Pau_Dur%C3%A0",
+    "Soraya Sáenz de Santamaría": WIKI + "Soraya_S%C3%A1enz_de_Santamar%C3%ADa",
+    "Jorge Fernández Díaz": WIKI + "Jorge_Fern%C3%A1ndez_D%C3%ADaz",
 }
 
 def enlaces_internos():
@@ -250,7 +255,10 @@ def enlaces_internos():
          "Dani de la Orden": "pelicula/#dani-de-la-orden",
          # Figuras públicas citadas con su nombre en el libro: su fila en «Quién es quién»
          "Pedro J. Ramírez": "personajes/#persona-pedro-j-ramirez", "Casimiro García-Abadillo": "personajes/#persona-garcia-abadillo",
-         "César Alierta": "personajes/#persona-alierta", "Florentino Pérez": "personajes/#persona-florentino-perez"}
+         "César Alierta": "personajes/#persona-alierta", "Florentino Pérez": "personajes/#persona-florentino-perez",
+         # Personajes de la película confirmados sin ficha propia: su fila en «Quién es quién»
+         "Fernando Múgica": "personajes/#persona-fernando-mugica", "Soraya Sáenz de Santamaría": "personajes/#persona-saenz-de-santamaria",
+         "Jorge Fernández Díaz": "personajes/#persona-fernandez-diaz"}
     for _, actor, img, _ in REPARTO:
         d.setdefault(actor, f"pelicula/#actor-{img}")
     return d
@@ -471,7 +479,13 @@ REPARTO = [
 ]
 # Personajes que el director ha confirmado como creación de la película.
 FICCION = {"Aurelio Ortiz"}
-INSPIRADO = {"David": ("personajes/david-jimenez/", "David Jiménez"), "Cardenal": ("personajes/cardenal/", "Antonio Fernández-Galiano")}
+INSPIRADO = {"David": ("personajes/david-jimenez/", "David Jiménez"), "Cardenal": ("personajes/cardenal/", "Antonio Fernández-Galiano"),
+             # Sin ficha propia: enlazan a su fila en «Quién es quién»
+             "Fernando": ("personajes/#persona-fernando-mugica", "Fernando Múgica"),
+             "Vicepresidenta": ("personajes/#persona-saenz-de-santamaria", "Soraya Sáenz de Santamaría"),
+             "Ministro": ("personajes/#persona-fernandez-diaz", "Jorge Fernández Díaz")}
+# Pendientes con una sola fuente que apunta a una persona: se muestra la nota, pero el sello sigue en «Pendiente».
+INDICIOS = {"Tesorero": "Sin confirmar. <i>El Independiente</i> lo relaciona con Luis Bárcenas"}
 INTERNOS = list(enlaces_internos().items())
 
 def tarjetas_reparto():
@@ -495,6 +509,9 @@ def filas_reparto():
         elif pe in FICCION:
             real = "Creación de la película, según su director"
             sello = '<span class="sello s-fic">Ficción</span>'
+        elif pe in INDICIOS:
+            real = INDICIOS[pe]
+            sello = '<span class="sello s-pend">Pendiente</span>'
         else:
             real = "Pendiente"
             sello = '<span class="sello s-pend">Pendiente</span>'
@@ -639,7 +656,13 @@ PAGINAS["personajes/"] = dict(
 <tbody>
 <tr><td><a href="{{r}}personajes/david-jimenez/">David Jiménez</a>, director de <i>El Mundo</i> (2015-2016)</td><td>Él mismo, narrador</td><td>David Jiménez</td><td>David Verdaguer</td><td><span class="sello s-conf">Confirmado</span></td></tr>
 <tr><td><a href="{{r}}personajes/cardenal/">Antonio Fernández-Galiano</a>, presidente de Unidad Editorial</td><td>“El Cardenal”</td><td>Cardenal, el editor</td><td>Alberto San Juan</td><td><span class="sello s-conf">Confirmado</span></td></tr>
+<tr id="persona-fernando-mugica"><td>Fernando Múgica, primer jefe de Jiménez en la sección de Internacional</td><td>Por confirmar</td><td>Fernando</td><td>Fernando Colomo</td><td><span class="sello s-conf">Confirmado</span></td></tr>
+<tr id="persona-saenz-de-santamaria"><td>Soraya Sáenz de Santamaría, vicepresidenta del Gobierno<br>{wiki_link("Soraya Sáenz de Santamaría", "Wikipedia")}</td><td>Con su nombre real</td><td>La Vicepresidenta</td><td>Carmen Machi</td><td><span class="sello s-conf">Confirmado</span></td></tr>
+<tr id="persona-fernandez-diaz"><td>Jorge Fernández Díaz, ministro del Interior<br>{wiki_link("Jorge Fernández Díaz", "Wikipedia")}</td><td>Por confirmar</td><td>El Ministro del Interior</td><td>Fernando Cayo</td><td><span class="sello s-conf">Confirmado</span></td></tr>
 </tbody></table></div>
+<div class="lectura">
+<p class="nota">Fernando Múgica: lo confirma el propio David Jiménez en una entrevista con <i>The Objective</i> (28/11/2026), donde dice que el personaje de Fernando Colomo se inspira en él. Soraya Sáenz de Santamaría y Jorge Fernández Díaz: los identifican <i>El Independiente</i> (19/11/2026) y <i>Diario Red</i> (03/12/2026). La película no usa sus nombres: solo los llama por su cargo.</p>
+</div>
 
 <h2>Con su nombre real en el libro</h2>
 <div class="tabla"><table>
@@ -655,7 +678,7 @@ PAGINAS["personajes/"] = dict(
 <h2 id="pendientes">Apodos del libro pendientes de confirmar</h2>
 <div class="lectura">
 <p>El libro usa apodos para la gente de la redacción y la dirección del diario: “La Digna”, “El Señorito”, “Rasputín”, “El Poeta”, “El Secretario”, “El Reportero”, “los inspirados” o “los de la segunda planta”, entre otros. Algunos medios han publicado a quién corresponden, pero todavía no tenemos fuentes suficientes para afirmarlo.</p>
-<p>Ya conocemos el personaje de cada actor, porque lo publica el dossier de prensa oficial. Lo que aún no sabemos es en qué persona real se inspira cada uno, salvo David y Cardenal. Del abogado que interpreta Xavi Sáez (Aurelio Ortiz), Dani de la Orden dijo al diario <i>Ara</i> que es una creación de la película; en la misma respuesta recordó que David Jiménez tuvo un abogado que se preparó el caso en una semana y lo ganó. No lo deduciremos por parecidos de nombre o de cargo: solo lo publicaremos cuando lo confirmen el autor, la productora o varios medios.</p>
+<p>Ya conocemos el personaje de cada actor, porque lo publica el dossier de prensa oficial. Lo que aún no sabemos es en qué persona real se inspira cada uno, salvo David, Cardenal, Fernando, la Vicepresidenta y el Ministro. Del Tesorero, por ahora solo <i>El Independiente</i> lo relaciona con Luis Bárcenas: hasta tener otra fuente, sigue como pendiente. Del abogado que interpreta Xavi Sáez (Aurelio Ortiz), Dani de la Orden dijo al diario <i>Ara</i> que es una creación de la película; en la misma respuesta recordó que David Jiménez tuvo un abogado que se preparó el caso en una semana y lo ganó. No lo deduciremos por parecidos de nombre o de cargo: solo lo publicaremos cuando lo confirmen el autor, la productora o varios medios.</p>
 </div>
 <div class="tabla"><table>
 <caption>Reparto y personajes según el dossier de prensa oficial</caption>
@@ -663,7 +686,7 @@ PAGINAS["personajes/"] = dict(
 <tbody>
 {filas_reparto()}
 </tbody></table></div>
-{fuentes("dossier", "ara_dani", "wiki_libro", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera", "av451")}
+{fuentes("dossier", "ara_dani", "objective_jimenez", "independiente", "diariored", "wiki_libro", "wiki_peli", "infobae", "cineconn", "cinemagavia", "ecartelera", "av451")}
 {siguiente(("Ficha", "El Cardenal", "personajes/cardenal/"), ("Ficha", "David Jiménez", "personajes/david-jimenez/"), ("Contexto", "La historia real", "historia-real/"))}
 </div>""",
     ld=[ld_migas([("Inicio", ""), ("Quién es quién", "personajes/")]),
@@ -694,13 +717,13 @@ PAGINAS["personajes/cardenal/"] = dict(
   <dt>En el libro</dt><dd>“El Cardenal”, apodo</dd>
   <dt>En la película</dt><dd>Cardenal, el editor del diario</dd>
   <dt>Actor</dt><dd>Alberto San Juan</dd>
-  <dt>Fuentes</dt><dd>Wikipedia (libro), Infobae y Cineconn (película)</dd>
+  <dt>Fuentes</dt><dd>Wikipedia (libro), Infobae, Cineconn y El Independiente (película)</dd>
 </dl>
 <div class="lectura">
 <h2>En el libro</h2>
 <p>Fernández-Galiano es quien ofrece a Jiménez la dirección de <i>El Mundo</i> en 2015. Jiménez lo identifica con el apodo de “El Cardenal”, uno de los que usa para la dirección y la redacción del diario. Tras su despido en 2016, Jiménez demandó a la empresa; según Wikipedia, ambas partes llegaron a un acuerdo económico que no impedía publicar el libro.</p>
 <h2>En la película</h2>
-<p>La sinopsis oficial lo presenta como el editor que protege los intereses ocultos del diario, con los que choca la idea de periodismo riguroso del nuevo director. Infobae indicó en julio de 2026 que el personaje está inspirado en Fernández-Galiano.</p>
+<p>La sinopsis oficial lo presenta como el editor que protege los intereses ocultos del diario, con los que choca la idea de periodismo riguroso del nuevo director. Infobae indicó en julio de 2026 que el personaje está inspirado en Fernández-Galiano. Tras el estreno, <i>El Independiente</i> lo identificó también con él y recordó que presidió Unidad Editorial entre 2011 y 2021.</p>
 </div>
 <div class="recorte">
   <p><strong>Sinopsis oficial</strong></p>
@@ -710,7 +733,7 @@ PAGINAS["personajes/cardenal/"] = dict(
 <h2 id="donde">Léelo y míralo</h2>
 <p class="lectura">El libro cuenta la versión de Jiménez con más detalle que la película. La película llega a los cines el 20 de noviembre.</p>
 <div class="acciones"><a class="btn" href="{{r}}libro/#donde-leer">Dónde leer el libro</a><a class="btn sec" href="{{r}}pelicula/#donde-ver">Dónde ver la película</a></div>
-{fuentes("wiki_libro", "publico_cardenal", "siglo_cardenal", "infobae", "cineconn", "beta")}
+{fuentes("wiki_libro", "publico_cardenal", "siglo_cardenal", "infobae", "independiente", "cineconn", "beta")}
 {siguiente(("Ficha", "David Jiménez", "personajes/david-jimenez/"), ("Tabla", "Todos los personajes", "personajes/"), ("Contexto", "La historia real", "historia-real/"))}
 </div>""",
     ld=[ld_migas([("Inicio", ""), ("Quién es quién", "personajes/"), ("El Cardenal", "personajes/cardenal/")]),
@@ -906,6 +929,7 @@ FAQ = [
     ("¿El Director está basada en hechos reales?", "Sí. Adapta el libro de David Jiménez sobre su año como director de El Mundo (2015-2016). La película es una ficción inspirada en esos hechos y cambia algunos nombres."),
     ("¿Quién es el Cardenal en El Director?", "Es Antonio Fernández-Galiano, presidente de Unidad Editorial cuando Jiménez dirigió El Mundo. En la película lo interpreta Alberto San Juan."),
     ("¿Quién interpreta a David Jiménez?", "David Verdaguer."),
+    ("¿En quién se inspiran Fernando, la Vicepresidenta y el Ministro?", "Fernando (Fernando Colomo) se inspira en Fernando Múgica, primer jefe de Jiménez en Internacional, según dijo el propio Jiménez a The Objective. El Independiente y Diario Red identifican a la Vicepresidenta (Carmen Machi) con Soraya Sáenz de Santamaría y al Ministro del Interior (Fernando Cayo) con Jorge Fernández Díaz."),
     ("¿Qué personajes hay en El Director?", "Según el dossier de prensa oficial: David (David Verdaguer), Cardenal (Alberto San Juan), Fernando (Fernando Colomo), Julio (Joan Carreras), Elena (Anna Alarcón), Oskar (David Vert), Sara (Miriam Iscla), Pedro (Pau Durà), Virginia (Anna Sahun Martí), Marina (Mia Sala-Patau), Ortega (Marc Rodríguez), Aurelio Ortiz (Xavi Sáez) y el Tesorero (Nacho Fresneda). Con la colaboración especial de Emma Vilarasau (Julia), Guillermo Toledo (Vidal), Carmen Machi (la Vicepresidenta) y Fernando Cayo (el Ministro)."),
     ("¿Cuánto dura El Director?", "1 hora y 55 minutos."),
     ("¿Cuándo se estrena El Director?", "El 20 de noviembre de 2026 en cines de España, según el cartel oficial y la distribuidora. Algunos medios publicaron el 27 de noviembre."),
@@ -1064,7 +1088,7 @@ PAGINAS["encuesta/"] = dict(
 <div class="aviso"><p><strong>Es un juego de opinión.</strong> Los resultados no confirman nada: solo muestran qué piensan quienes participan. Lo confirmado está en <a href="{{r}}personajes/">Quién es quién</a>.</p>
 <p>En internet circulan varias listas que atribuyen nombres reales a los apodos del libro. No las enlazamos ni las damos por buenas: lo nuestro es solo un juego para animar a participar, a leer el libro y a ver la película. La mejor forma de conocer a cada personaje es <a href="{{r}}libro/#donde-leer">leer <i>El director</i></a> y <a href="{{r}}pelicula/#donde-ver">verla en el cine</a>.</p>
 <p>Los apodos son personajes del libro: David Jiménez los usó para proteger a quienes aún trabajaban en el diario. Aquí solo se emparejan con personajes de la película; no intentamos averiguar quién es la persona real detrás de cada apodo.</p>
-<p>David Jiménez y El Cardenal no están en el juego porque su relación ya está confirmada. Las fotos son de Wikimedia Commons; los créditos están en <a href="{{r}}metodologia-y-fuentes/#creditos">metodología</a>.</p></div>
+<p>David, Cardenal, Fernando, la Vicepresidenta y el Ministro no están en el juego porque su relación ya está confirmada. Las fotos son de Wikimedia Commons; los créditos están en <a href="{{r}}metodologia-y-fuentes/#creditos">metodología</a>.</p></div>
 {fuentes("wiki_libro", "beta")}
 </div>""",
     ld=[ld_migas([("Inicio", ""), ("Encuesta", "encuesta/")])],
